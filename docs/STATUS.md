@@ -1,0 +1,129 @@
+# EgoMotion — Source of Truth
+
+> 日期：2026-08-19
+> 权威等级：本文件是跨仓真相源。冲突时以"当前真实代码 > Git 状态 > 最新架构文档 > 历史文档"为准。
+> 上一级：`README.md`。矩阵：`DOC_MATRIX.md`。
+
+本文件区分六种状态：**Current / Planned / Proposed / Historical / Research / Deprecated**。
+
+---
+
+## 概念关系图
+
+```
+EgoMotion (umbrella, 本仓)
+  │  上层基础设施方向: 采集/标定/同步/标准化/导出/遥操作
+  │
+  ├─ EgoGlove (implementation repo, github.com/PaxonHuang/EgoGlove)
+  │     │  ESP32 手部智能层实现
+  │     ├─ firmware/lite  (PlatformIO+Arduino, M2 已验证: 单 IMU + Madgwick)
+  │     ├─ firmware/pro   (native ESP-IDF, Demo1 目标, Phase 1B 未开始)
+  │     ├─ firmware/shared (HKVT-M3A driver [Phase 1A ✅], Hand Token v2)
+  │     ├─ docs/V7 (战略冻结 D1-D12, 系统架构, 双表示层)
+  │     ├─ docs/V8 (Human Motion Infrastructure 语义层 proposal)
+  │     └─ relay (Python FastAPI, Hand Token codec, OpenXR adapter)
+  │
+  └─ third-party-deepresearch (独立仓, 非子模块)
+        研究底稿: research/ + paper/ + repo/(gitignored)
+
+Demo1 = 当前硬件验证里程碑 (EgoGlove/firmware/pro):
+  ESP32-S3 + 11×LSM6DSV16X + 3×HKVT-M3A → 统一 acquisition timeline → USB
+```
+
+---
+
+## Current（真实实现，有代码 + 测试）
+
+| 项 | 位置 | 证据 |
+|---|---|---|
+| HKVT-M3A driver (protocol + 状态机 + 校准, transport-injected 纯 C) | `EgoGlove/firmware/shared/hkvt_m3a.{h,c}` | commit `f29f398`; 16 host 单测 PASS |
+| Hand Token v1/v2 codec (CRC16-MODBUS, f16, TLV, canonical-20, FK21) | `EgoGlove/firmware/shared/hand_token.{h,c}` | 88 host 单测 PASS; golden frames |
+| Lite LSM6DSV16X driver (120Hz ±4g/±2000dps, WHO_AM_I=0x70) | `EgoGlove/firmware/lite/lib/LSM6DSV16X/` | M2 已验证; host 单测 PASS |
+| Lite Madgwick AHRS + LiteSensorManager | `EgoGlove/firmware/lite/lib/{Madgwick,LiteSensorManager}/` | M2 已验证 |
+| relay Hand Token codec + OpenXR ingest adapter | `EgoGlove/relay/` | 单测 PASS |
+| ADR-001 仓库拓扑 / ADR-002 传感器总线拓扑 | `EgoGlove/docs/superpowers/specs/adr/` + 本仓 `docs/` | committed |
+| HKVT-M3A datasheet (V2.1 Canonical, opcode 0x03/0x1A 修正) | `datasheet/HKVT-M3A_M3A-T_V2.1_Agent_Canonical.md` | CBM indexed |
+
+**NOT HARDWARE VERIFIED（即便代码已写，真机行为未测）**：
+- HKVT opcode 0x03/0x1A 真机有效 🔬
+- HKVT 200Hz 真机 / NACK+STOP 真机 🔬
+- Lite on-device 120Hz / 漂移 <3°（M2 验收清单，需硬件）🔬
+- 2×TCA9548A 拓扑（无 PCB pinmap）🔬
+- sync_error <1ms（工程目标，非已验证事实）🔬
+
+---
+
+## Planned（已决定，未实现）
+
+| 项 | 位置（计划） | 状态 |
+|---|---|---|
+| Demo1 firmware/pro native ESP-IDF 工程 | `EgoGlove/firmware/pro/` | 未开始; 本轮仅 EgoMotion 占位 |
+| Phase 1B: 单颗 LSM6DSV16X driver (ESP-IDF) | `EgoGlove/firmware/pro/` | 未开始 |
+| Phase 1C: 11×LSM6DSV16X acquisition @200Hz | 同上 | 未开始 |
+| Phase 1D: 3×HKVT + 11×IMU 统一 raw stream | 同上 | 未开始 |
+| HKVT esp-idf_i2c_adapter (真实 I2C transaction) | `EgoGlove/firmware/pro/components/` | 未开始; protocol 层已就绪 |
+| TCA9548A driver (I2C mux) | 同上 | 未开始; ADR-002 baseline |
+| EgoMotion 伞仓脚手架 | 本仓 | 本轮建立（占位） |
+
+---
+
+## Proposed（设计提案，未定案/未实现）
+
+| 项 | 位置 | 状态 |
+|---|---|---|
+| V8 Human Motion Infrastructure 语义层（Observation/Coordinate/Episode/Provenance 四模型） | `EgoGlove/docs/V8/` | **Architecture proposal only**，明确不改 Hand Token v2/canonical-20/wire |
+| ADR-002 拓扑 C（11×SPI + HKVT I2C） | `EgoMotion/docs/ADR-002` | future hardware revision candidate，非 Demo1 baseline |
+| 紧凑 I2C 拓扑 B（双地址减 mux） | 同上 | 不推荐（扩展性差），仅记录 |
+
+---
+
+## Historical（历史版本/竞赛版本，保留不删，不作当前真相）
+
+| 项 | 位置 | 说明 |
+|---|---|---|
+| EchoGlove 挑战杯项目（"手语翻译·手势动作捕捉·3D 渲染物联网手套"） | 历史 BP/竞赛材料 | 项目演进历史，非当前产品定义 |
+| 早期 BP 市场数据/准确率/成本/用户数/政策 | BP V2/V2.1 等 | `HISTORICAL / CONTEST MATERIAL`，不迁入技术 README |
+| EchoGlove-SLR-MOCAP-Beta (V5/V6 Flex+IMU 双手) | 兄弟目录 archive | 只读参考，固件代码参考但不直接迁入 |
+| EchoGlove-SLR-MOCAP-Alpha (Hall+IMU) | 同上 | 只读硬件演进参考 |
+| EchoGlove-SLR-MOCAP-Portal-old | GitHub archived | — |
+| V6/V7 早期文档 | `EgoGlove/docs/V7/` 之前版本 | V7 monorepo 取代 Beta/Alpha |
+| Graphify 输出 | `EgoGlove/graphify-out/` | 历史生成物，不再作为默认智能层（CBM 替代） |
+
+---
+
+## Research（研究底稿，默认 RESEARCH，不重写除非有新 source of truth）
+
+| 项 | 位置 | 状态 |
+|---|---|---|
+| research/ 9+1 主题原理文档（信号链/IMU 融合/Hand Token/L1-L3/训练量化/NLP/FK/dex-mocap） | `third-party-deepresearch/research/` | RESEARCH; 依据生产设计 + 当前代码 |
+| paper/ arxiv 论文笔记 | `third-party-deepresearch/paper/` | RESEARCH |
+| repo/ 第三方开源仓库参考 | `third-party-deepresearch/repo/` | gitignored; 从上游重新获取 |
+| advicebyAI/ 头脑风暴参考 | `third-party-deepresearch/advicebyAI/` | RESEARCH (untracked) |
+
+---
+
+## Deprecated（明确废弃）
+
+| 项 | 说明 |
+|---|---|
+| HKVT opcode 0x01 (read) / 0x04 (set address) | 早期 datasheet 错误版本；统一为 0x03 / 0x1A（2026-08-17 修订，以原厂手册为准，待 HW 验证） |
+| `docs/BP/` 顶层引用 | 主仓 commit `5c49638` 删除（"move to top-level BP/" 但目标未建，资产遗失，仅存 worktree untracked 副本） |
+| 顶层 `BP/` 目录 | 计划目标但从未创建 |
+| Arduino 作为核心 acquisition framework | Demo1 以 native ESP-IDF 为准；Lite 保留 Arduino 仅作已验证 M2 |
+
+---
+
+## 关键概念定义
+
+- **EgoMotion**：上层基础设施方向（本伞仓）。不是公司名、不是已上市产品。
+- **EgoGlove**：实现仓。ESP32 手部智能层，含 Lite/Pro 双产品线。
+- **EchoGlove**：早期挑战杯项目名。HISTORICAL。
+- **Demo1**：当前硬件验证里程碑（ESP32-S3 + 11 IMU + 3 HKVT）。
+- **firmware/pro**：EgoGlove 内 Demo1 固件正式位置，native ESP-IDF。
+- **Phase 1A**：HKVT-M3A minimal driver（✅ 软件层完成）。
+- **Phase 1B**：单颗 LSM6DSV16X driver（未开始，下一会话起点）。
+- **V8**：Human Motion Infrastructure 语义层 proposal（4 模型），不改 Hand Token。
+- **HKVT-M3A**：3 轴力触觉传感器，200Hz I2C，默认 0x0A，opcode 0x03/0x1A（待 HW 验证）。
+- **LSM6DSV16X**：6 轴 IMU，Lite 已用单颗 @120Hz，Demo1 需 11 颗 @200Hz。
+- **Hand Token v2**：跨产品线 wire contract（canonical-20 + FK21 + TLV），冻结，不改。
+- **canonical-20**：Hand Token v2 解码后冻结旋转拓扑，非 V8 新 schema。
