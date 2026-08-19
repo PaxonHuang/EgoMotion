@@ -1,5 +1,7 @@
 # BP Worktree Disposition Plan (2026-08-19)
 
+> ⚠️ **已执行完毕（2026-08-19）**：本方案的全部决策均已落地 — worktree `investor-customer-bp` 与分支已删除；BP V1 已字节级迁移至独立 **private** 仓 [`PaxonHuang/BP`](https://github.com/PaxonHuang/BP) `docs/business/`（唯一真相源）；早期 V2/V2.1、figures、research、gen 脚本、h5 已归档至该仓 `archive/`，且根目录 V2.1 + `.plan.md` 亦于同日归入 `archive/`。EgoGlove 侧不再保留任何 BP 文件。以下为历史调查记录，仅作 provenance。
+
 > 不可逆删除前需用户审阅。本文件只记录方案，不执行删除。
 
 ## 调查结论

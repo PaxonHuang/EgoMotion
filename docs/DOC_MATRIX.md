@@ -60,13 +60,13 @@
 | `advicebyAI/*.md` | 头脑风暴 | RESEARCH | 否 | untracked |
 | `repo/` | 第三方源码 | RESEARCH(gitignored) | 否 | — |
 
-## BP 资产（worktree，特殊处理见 STATUS §Deprecated + 本表）
+## BP 资产（独立 **private** 仓 [`PaxonHuang/BP`](https://github.com/PaxonHuang/BP)，唯一 BP 资产仓；产品仓不保留 BP 文件）
 
-| 路径 | 用途 | 状态 | 需更新 | 备注 |
-|---|---|---|---|---|
-| `EgoGlove/.claude/worktrees/investor-customer-bp/docs/business/2026-08-18-EgoMotion-Investor-Customer-BP-V1.{md,docx}` | 投资方/甲方 BP V1 | CURRENT | 否 | **tracked & pushed** (commit 543d678, branch worktree-investor-customer-bp) |
-| `EgoGlove/.claude/worktrees/investor-customer-bp/docs/BP/*` | 早期 BP V2/V2.1 + figures + research_1-5 + gen 脚本 + h5 | HISTORICAL | 否 | **untracked** on disk; 主仓已删(5c49638); 唯一存活副本 |
-| `.../~$hoGlove_BP_V2.1.docx` | MS Office 临时锁文件 | DEPRECATED | — | **DELETE_CANDIDATE**（待审） |
+| 路径（BP 仓内） | 用途 | 状态 | 备注 |
+|---|---|---|---|
+| `docs/business/2026-08-18-EgoMotion-Investor-Customer-BP-V1.{md,docx}` | 投资方/甲方 BP V1（当前活跃） | CURRENT | 2026-08-19 自 EgoGlove `docs/business/` 字节级迁移（commit `ff6414d`）；EgoGlove 侧副本已删 |
+| `archive/EchoGlove_BP_V2.{docx,md}` / `EchoGlove_BP_V2.1.{docx,md}` | 早期 BP V2 / V2.1（2026-08-19 根目录 V2.1 归档至此） | HISTORICAL | 已从 root / EgoGlove worktree 归位至 BP 仓 `archive/` |
+| `archive/{figures,research_1-5,gen_*,h5,plan-v2.1-upgrade}` | 图表 / 研究底稿 / 生成脚本 / 展示 / 计划 | HISTORICAL | 2026-08-14 自产品仓 `docs/BP` 迁入 |
 
 ---
 

@@ -21,13 +21,13 @@
 | paper/ | `third-party-deepresearch/paper/` | RESEARCH |
 | migrations 记录 | `EgoGlove/docs/migrations/` | HISTORICAL，保留 |
 | superpowers/plans 历史 | `EgoGlove/docs/superpowers/plans/` | HISTORICAL，保留 |
-| BP V1 | `EgoGlove/docs/business/` (主分支已 commit) | CURRENT 权威 BP |
+| BP V1 + 历史 BP | `PaxonHuang/BP`（**private**，唯一 BP 资产仓） | CURRENT（`docs/business/` BP-V1）+ HISTORICAL（`archive/` V2/V2.1） |
 
 ## B. UPDATE（本轮已执行）
 
 | 项 | 改动 |
 |---|---|
-| EgoGlove README.md | 修 docs/BP 失效引用 → 指向 worktree docs/business；补 V8/Demo1/Phase1A |
+| EgoGlove README.md | 修 docs/BP/失效引用 → 指向独立 BP 仓 `PaxonHuang/BP`；补 V8/Demo1/Phase1A |
 | EgoGlove CLAUDE.md | 唯一真相源移除 docs/BP；补 V8/ADR/跨仓真相源/Demo1/Phase1A |
 | EgoGlove AGENTS.md | 同 CLAUDE.md；并 git add（原 untracked） |
 | EgoGlove docs/ARCHITECTURE_MEMORY.md | 3 处 docs/BP 引用 → V8/ADR；补 Demo1 Phase 1A 段 |

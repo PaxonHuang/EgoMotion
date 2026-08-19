@@ -107,8 +107,7 @@ Demo1 = 当前硬件验证里程碑 (EgoGlove/firmware/pro):
 | 项 | 说明 |
 |---|---|
 | HKVT opcode 0x01 (read) / 0x04 (set address) | 早期 datasheet 错误版本；统一为 0x03 / 0x1A（2026-08-17 修订，以原厂手册为准，待 HW 验证） |
-| `docs/BP/` 顶层引用 | 主仓 commit `5c49638` 删除（"move to top-level BP/" 但目标未建，资产遗失，仅存 worktree untracked 副本） |
-| 顶层 `BP/` 目录 | 计划目标但从未创建 |
+| EgoGlove 内 `docs/BP/` / 顶层 `BP/` | 早期路径；2026-08-14 起 BP 资产统迁至独立 **private** 仓 [`PaxonHuang/BP`](https://github.com/PaxonHuang/BP)，产品仓不再保留任何 BP 文件。产品仓内 `docs/BP/` 于 commit `5c49638` 删除；worktree 副本与 `docs/business/` 双备份已于 2026-08-19 清理 |
 | Arduino 作为核心 acquisition framework | Demo1 以 native ESP-IDF 为准；Lite 保留 Arduino 仅作已验证 M2 |
 
 ---
