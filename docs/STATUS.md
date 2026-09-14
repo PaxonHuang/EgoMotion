@@ -17,7 +17,7 @@ EgoMotion (umbrella, 本仓)
   ├─ EgoGlove (implementation repo, github.com/PaxonHuang/EgoGlove)
   │     │  ESP32 手部智能层实现
   │     ├─ firmware/lite  (PlatformIO+Arduino, M2 已验证: 单 IMU + Madgwick)
-  │     ├─ firmware/pro   (native ESP-IDF, Demo1 目标, Phase 1B 未开始)
+  │     ├─ firmware/pro   (native ESP-IDF, Demo1 目标; Phase 1B 代码/build 级完成, **NOT HW-verified**)
   │     ├─ firmware/shared (HKVT-M3A driver [Phase 1A ✅], Hand Token v2)
   │     ├─ docs/V7 (战略冻结 D1-D12, 系统架构, 双表示层)
   │     ├─ docs/V8 (Human Motion Infrastructure 语义层 proposal)
@@ -57,8 +57,8 @@ Demo1 = 当前硬件验证里程碑 (EgoGlove/firmware/pro):
 
 | 项 | 位置（计划） | 状态 |
 |---|---|---|
-| Demo1 firmware/pro native ESP-IDF 工程 | `EgoGlove/firmware/pro/` | 未开始; 本轮仅 EgoMotion 占位 |
-| Phase 1B: 单颗 LSM6DSV16X driver (ESP-IDF) | `EgoGlove/firmware/pro/` | 未开始 |
+| Demo1 firmware/pro native ESP-IDF 工程 | `EgoGlove/firmware/pro/` | ✅ 已建 (Phase 1B); build OK; **NOT HW-verified** |
+| Phase 1B: 单颗 LSM6DSV16X driver (ESP-IDF) | `EgoGlove/firmware/pro/` | ✅ 代码/build 级完成; **硬件验证 OPEN** |
 | Phase 1C: 11×LSM6DSV16X acquisition @200Hz | 同上 | 未开始 |
 | Phase 1D: 3×HKVT + 11×IMU 统一 raw stream | 同上 | 未开始 |
 | HKVT esp-idf_i2c_adapter (真实 I2C transaction) | `EgoGlove/firmware/pro/components/` | 未开始; protocol 层已就绪 |
@@ -120,7 +120,7 @@ Demo1 = 当前硬件验证里程碑 (EgoGlove/firmware/pro):
 - **Demo1**：当前硬件验证里程碑（ESP32-S3 + 11 IMU + 3 HKVT）。
 - **firmware/pro**：EgoGlove 内 Demo1 固件正式位置，native ESP-IDF。
 - **Phase 1A**：HKVT-M3A minimal driver（✅ 软件层完成）。
-- **Phase 1B**：单颗 LSM6DSV16X driver（未开始，下一会话起点）。
+- **Phase 1B**：单颗 LSM6DSV16X driver（代码/build 级完成，`EgoGlove/firmware/pro/`；**真实硬件验证 OPEN**）。
 - **V8**：Human Motion Infrastructure 语义层 proposal（4 模型），不改 Hand Token。
 - **HKVT-M3A**：3 轴力触觉传感器，200Hz I2C，默认 0x0A，opcode 0x03/0x1A（待 HW 验证）。
 - **LSM6DSV16X**：6 轴 IMU，Lite 已用单颗 @120Hz，Demo1 需 11 颗 @200Hz。

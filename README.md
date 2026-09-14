@@ -31,7 +31,7 @@ EgoMotion 是一个**正在形成的上层项目方向**：把"人体手部 + �
 | 阶段 | 状态 | 证据 |
 |---|---|---|
 | Phase 1A — HKVT-M3A minimal driver | ✅ 已完成（软件层） | EgoGlove commit `f29f398`；16 项 host 单测全绿 |
-| Phase 1B — 单颗 LSM6DSV16X (native ESP-IDF) | 🏗️ 未开始 | — |
+| Phase 1B — 单颗 LSM6DSV16X (native ESP-IDF) | ✅ 代码/build 级已完成（**NOT HW-verified**） | EgoGlove `firmware/pro/`；ESP-IDF build OK；raw/seq/ts/quality 落地 |
 | Phase 1C — 11×LSM6DSV16X acquisition | 🏗️ 未开始 | — |
 | Phase 1D — 3×HKVT + 11×IMU raw stream | 🏗️ 未开始 | — |
 
@@ -53,8 +53,7 @@ EgoMotion 是一个**正在形成的上层项目方向**：把"人体手部 + �
 
 ## 6. 当前 Phase
 
-**Phase 1A 完成 → 下一阶段 Phase 1B（单颗 LSM6DSV16X driver，native ESP-IDF in `EgoGlove/firmware/pro/`）**。
-本次会话只做仓库/文档治理，**不进入 Phase 1B 代码开发**。
+**Phase 1A 完成 → Phase 1B（单颗 LSM6DSV16X driver，native ESP-IDF in `EgoGlove/firmware/pro/`）已完成代码/build 级验证**。唯一剩余工程 Gate = 换到有真实 ESP32-S3 + LSM6DSV16X 的实机环境完成硬件验证（WHO_AM_I、HAODR 200Hz 实际输出、timestamp/sequence 连续性、I2C 稳定性、raw stream）。在取得 silicon 证据前，不将 Phase 1B / 200Hz 标记为 hardware-verified。
 
 ## 7. 仓库目录结构
 
@@ -64,7 +63,6 @@ EgoMotion/
 ├── LICENSE              ← MIT
 ├── docs/                ← 跨仓真相源、ADR、状态矩阵
 │   └── ADR-001-repository-topology.md   (见 §3)
-├── firmware/pro/        ← Demo1 固件正式位置（native ESP-IDF，本轮仅占位）
 ├── hardware/           ← 硬件设计资料（本轮占位）
 ├── software/           ← 上层软件/SDK 契约占位
 ├── research/           ← 研究底稿索引（指向 third-party-deepresearch）
@@ -73,7 +71,7 @@ EgoMotion/
 └── third-party/        ← 第三方资料索引占位
 ```
 
-> 最小可扩展脚手架，不为形式感建空目录。`firmware/pro/` 是 Demo1 确定位置，本轮不放代码。
+> 最小可扩展脚手架，不为形式感建空目录。Demo1 固件的正式位置在 **EgoGlove 实现仓** `EgoGlove/firmware/pro/`，不在本仓（见 ADR-001）。
 
 ## 8. 文档入口
 
@@ -84,7 +82,7 @@ EgoMotion/
 
 ## 9. 下一阶段
 
-Phase 1B：在 `EgoGlove/firmware/pro/` 新建 native ESP-IDF 工程，实现单颗 LSM6DSV16X driver（WHO_AM_I、寄存器配置、accel/gyro、ODR、DRDY、timestamp/seq、错误恢复）。**前提**：本次仓库治理完成且 Git baseline 可复现。
+Phase 1B 固件已在 `EgoGlove/firmware/pro/` 完成代码/build 级验证。**下一阶段 = 真实硬件验证**：将固件烧录到真实 ESP32-S3，连接单颗 LSM6DSV16X（I²C SDA=8/SCL=9），在真实硅上确认 WHO_AM_I、HAODR 200Hz 实际输出、timestamp/sequence 连续性、I2C 稳定性与 raw sample stream 符合代码契约。完成前**不**进入 Phase 1C（11-IMU）。
 
 ## 10. 历史项目资产
 

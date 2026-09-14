@@ -14,8 +14,9 @@
 | `docs/DOC_MATRIX.md` | 本文件 | CURRENT | B | 2026-08-19 | 否 | 否 | 否 | — |
 | `docs/ADR-001-repository-topology.md` | 仓库拓扑冻结 | CURRENT(FROZEN) | B | 2026-08-17 | 否 | 否 | 否 | 权威副本在 EgoGlove |
 | `docs/ADR-002-sensor-bus-topology.md` | 传感器总线拓扑 | PROPOSED | C+F | 2026-08-18 | 否(待 HW) | 否 | 否 | 权威副本在 EgoGlove |
-| `firmware/pro/README.md` | Demo1 固件占位 | CURRENT(占位) | C | 2026-08-19 | Phase1B 时更新 | 否 | 否 | — |
 | `hardware/` `software/` `research/` `datasets/` `tools/` `third-party/` README | 占位 | CURRENT(占位) | B | 2026-08-19 | 按需 | 否 | 否 | — |
+
+> Demo1 固件的正式位置在 **EgoGlove 实现仓** (`EgoGlove/firmware/pro/`)，本仓已移除 `firmware/pro/` 占位（ADR-001 YAGNI）。
 
 ## EgoGlove 实现仓
 
@@ -29,7 +30,7 @@
 | `firmware/shared/hand_token.{h,c}` | Hand Token v2 | CURRENT | A | 否 | 88 项 PASS |
 | `firmware/lite/lib/LSM6DSV16X/` | Lite IMU driver | CURRENT | A | 否 | M2 已验证 |
 | `firmware/lite/lib/{Madgwick,LiteSensorManager}/` | Lite 融合 | CURRENT | A | 否 | M2 |
-| `firmware/pro/` | Demo1 固件 | PLANNED | C | Phase1B | 仅 .gitkeep |
+| `firmware/pro/` | Demo1 Phase 1B native ESP-IDF 工程 | CURRENT | A+B | 2026-08-20 | 硬件验证待更新 | 否 | 否 | build OK；raw/seq/ts/quality 落地；200Hz HAODR code-level，**NOT HW-verified** |
 | `docs/V7/STRATEGY.md` | 战略冻结 D1-D12 | CURRENT(FROZEN) | B | 否 | V7 权威战略 |
 | `docs/V7/ARCHITECTURE.md` | 系统架构+真实性总表 | CURRENT | B | 否 | §8 真实性总表 |
 | `docs/V7/README.md` | V7 设计索引 | CURRENT | B | 否 | — |
