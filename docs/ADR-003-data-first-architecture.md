@@ -1,12 +1,12 @@
 # 2026-11-25 甲方决定与实测
 
-Demo2A 整套硬件接入暂停。P0 先以 AR0234 独立 USB 推进，12 个真实 NV12 回调已通过离线校验。WiReSens 组装贴焊完成，未烧录。Demo2B 暂不考虑全指 IMU 加 PaXini 路线。EMF 和磁编码器均可参与后续有限对照，以技术与成本可控、独立真值、重复性和任务收益决策。四板继续 PAUSED_RESEARCH / NOT_RELEASED。执行入口 `/home/EchoGloveHugeProjects/EgoGlove/.claude/worktrees/data-first-architecture-20261124/HANDOFF.md`。
+Demo2A 整套硬件接入暂停。P0 先以 AR0234 独立 USB 推进，12 个真实 NV12 回调已通过离线校验。WiReSens 组装贴焊完成，未烧录。Demo2B 暂不考虑全指 IMU 加 PaXini 路线。EMF 和磁编码器均可参与后续有限对照，以技术与成本可控、独立真值、重复性和任务收益决策。四板继续 PAUSED_RESEARCH / NOT_RELEASED。执行入口 `/home/EchoGloveHugeProjects/worktrees/data-first/EgoGlove/HANDOFF.md`。
 
 ---
 
 # ADR 候选：Data-First / 旧四板暂停开发
 
-状态：架构合同候选。甲方 2026-11-24 暂停四板的决定已生效。四板 PAUSED_RESEARCH / NOT_RELEASED。实际冻结与当前采集状态见 `/home/EchoGloveHugeProjects/EgoGlove/.claude/worktrees/data-first-architecture-20261124/HANDOFF.md`，证据根为 `/home/EchoGloveHugeProjects/_review_packages/data-first-evidence-20261124`。本候选不授予制造或实机执行资格。
+状态：架构合同候选。甲方 2026-11-24 暂停四板的决定已生效。四板 PAUSED_RESEARCH / NOT_RELEASED。实际冻结与当前采集状态见 `/home/EchoGloveHugeProjects/worktrees/data-first/EgoGlove/HANDOFF.md`，证据根为 `/home/EchoGloveHugeProjects/evidence/data-first/data-first-evidence-20261124`。本候选不授予制造或实机执行资格。
 
 ## Current Truth
 
