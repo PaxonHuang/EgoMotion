@@ -63,3 +63,11 @@ Git 操作依据 [git-worktree 官方手册](https://git-scm.com/docs/git-worktr
 历史 worktree 在 WD 上保留原分支、HEAD、dirty/untracked 与嵌套 Git 文件，Git 已登记真实路径并标记 removable-volume lock。挂载 WD 后，使用 `git -C EgoGlove worktree list` 定位历史 checkout。需要迁回时，先核对表中 SHA，再移动已验证的快照并用 `git worktree repair` 修复登记路径与 Git 指针。旧四板仍为 PAUSED_RESEARCH / NOT_RELEASED。
 
 校验覆盖 39 组迁移、145,850 个文件项。切换后按旧路径复验四板冻结清单 67,119 项和云审阅清单 84 项。工作区卷可用空间净增 13.44 GiB，取录制新 episode 前读数。伞仓根目录的 AGENTS、CLAUDE 和检索范围配置列入本地哈希台账。
+
+## EgoGlove 根 checkout 按用途整理
+
+GitHub 仓库 `PaxonHuang/EgoGlove` 的默认分支已从 `docs/demo2a-readiness-closure` 切为稳定分支 `main`，本地 `origin/HEAD` 已同步。活动实现继续从 `worktrees/data-first/EgoGlove` 进入。合入前审阅 `main` 与 Data-First 的分叉，以及根 checkout 上待核对的 `12026b9`、`2ab8fb4`。
+
+WD 卷的 `EgoGloveDemo2A-archive/EgoMotionArchive/workspace/20261125/EgoGlove-root/` 按用途保存 Demo1 原始串流与日志、MuJoCo 模型诊断、历史 Graphify 快照和本机编辑器设置。55 个文件经 SHA-256 校验。`RESTORE.json` 将归档相对路径映射回伞仓相对路径。恢复前在归档根执行 `sha256sum -c SHA256SUMS.txt`。
+
+根 checkout 清除了 PlatformIO 与 ESP-IDF 的构建输出、主机测试二进制、pytest 缓存和一个零字节录制，共 178,884,733 字节。跟踪源码、Demo1 golden fixture、`sdkconfig` 和本地禁用 MCP 服务的 `.mcp.json` 保留。
