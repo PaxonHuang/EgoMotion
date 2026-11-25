@@ -1,3 +1,30 @@
+# 2026-11-25 AR0234 眼序与工作区治理
+
+外触发板已断开。四段共 80 个真实 NV12 回调通过哈希回放。物理遮挡与左/中/右三位置一致支持 SDK 左半幅对应 K1、右半幅对应 K2。完整标定、真实 episode 与 IMU 时间资格 OPEN。四板继续 PAUSED_RESEARCH / NOT_RELEASED。
+
+[工作区整合提案](WORKSPACE-CONSOLIDATION-20261125.md) 已提交待选。活动执行入口为 `/home/EchoGloveHugeProjects/EgoGlove/.claude/worktrees/data-first-architecture-20261124/HANDOFF.md`。
+---
+
+# 2026-11-25 AR0234 复录
+
+32 帧真实 SDK 原流通过离线回放。现有静态标记支持左半幅对应左眼，正式眼路与标定仍待单眼遮挡和多位置靶标。真实交互 episode OPEN。现行入口为 `/home/EchoGloveHugeProjects/EgoGlove/.claude/worktrees/data-first-architecture-20261124/HANDOFF.md`。
+
+---
+
+# 2026-11-25 甲方决定与实测
+
+Demo2A 整套硬件接入暂停。P0 先以 AR0234 独立 USB 推进，12 个真实 NV12 回调已通过离线校验。WiReSens 组装贴焊完成，未烧录。Demo2B 暂不考虑全指 IMU 加 PaXini 路线。EMF 和磁编码器均可参与后续有限对照，以技术与成本可控、独立真值、重复性和任务收益决策。四板继续 PAUSED_RESEARCH / NOT_RELEASED。执行入口 `/home/EchoGloveHugeProjects/EgoGlove/.claude/worktrees/data-first-architecture-20261124/HANDOFF.md`。
+
+---
+
+# 2026-11-24 Data-First 当前执行状态
+
+- Demo2B EVT-A 四板 **PAUSED_RESEARCH / NOT_RELEASED**。11-20/23 Core 续布交接失效。恢复条件见 [ADR 候选](ADR-003-data-first-architecture.md)。
+- 首阶段优先现有 Demo2A 六路 IMU、PaXini、视觉真实桌面示教与回放。当前 USB 设备未枚举，真实首录 OPEN。SO-101 五关节加独立夹爪，仅离线合成 dry-run 已验证，实机 OPEN。
+- 当前唯一执行入口为 `/home/EchoGloveHugeProjects/EgoGlove/.claude/worktrees/data-first-architecture-20261124/HANDOFF.md`。EgoMotion 维护 ADR 与合同，EgoGlove 维护实现和索引。两个本地研究 worktree 的分支均为 `research/data-first-architecture-20261124`。
+
+---
+
 # EgoMotion — Source of Truth
 
 > 日期：2026-08-19
