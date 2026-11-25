@@ -1,6 +1,6 @@
-# 工作区整合提案 · 2026-11-25
+# 工作区整合 · 2026-11-25
 
-状态：待甲方选择。范围为 Data-First 重构前的工作区治理。先落实当前入口和历史隔离，再考虑释放磁盘空间。
+状态：方案 B 已验收。范围为 Data-First 重构前的工作区治理。先落实当前入口和历史隔离，再考虑释放磁盘空间。
 
 ## 只读盘点
 
@@ -44,3 +44,22 @@
 3. 去重与清空候选。至少保留 canonical 证据及完整恢复链。真实失败原流、CAD 候选、未提交内容及独立套件的唯一成员归档。删除候选限于已核重且没有独立包依赖的副本、已验证重建的产物和无用途缓存。完成后独立提交状态、索引及空间回收记录。
 
 Git 操作依据 [git-worktree 官方手册](https://git-scm.com/docs/git-worktree)。
+
+## B 执行验收
+
+甲方选择 B。两个 Data-First checkout 位于 `worktrees/data-first/{EgoGlove,EgoMotion}`。根 checkout 分别留在 `EgoGlove/` 与 `EgoMotion/`。以活动 worktree 中的 HANDOFF 与 STATUS 为主入口。
+
+| 位置 | 日常用途 |
+|---|---|
+| `worktrees/data-first/` | 活动实现、评估与治理。 |
+| `evidence/data-first/`、`evidence/workspace/` | 当前采集、冻结 SHA、恢复证据与迁移台账。 |
+| `packages/handoff/`、`packages/review/` | 原始交付包、审阅件与历史入口。Data-First ZIP canonical 位于 handoff，review 路径链接到它。 |
+| `datasheet/RERVision/`、`cleanroom/wiresens-materials/`、`third-party-deepresearch/` | 供应商 SDK 与原标定、WiReSens 独立材料及上游参考。 |
+| WD 下 `EgoGloveDemo2A-archive/EgoMotionArchive/` | 旧工作树、试验、评审件、临时研究资料。卷根由 root 所有，使用既有可写外盘归档父目录。 |
+| TOSHIBA128G 与 WD 既有数据目录 | 历史原始录制与便携回放。现存跨卷链接依原卷可用性解析，`546A-0A101` 仍待挂载复核。 |
+
+迁移审计位于 `evidence/workspace/20261125-consolidation/`。其中 `archive-map.tsv`、`historical-worktrees.tsv` 和 `cutover.tsv` 提供原路径、目标和实际切换记录。兼容软链用于回查历史清单及运行历史入口。日常检索以活动 worktree 为范围。
+
+历史 worktree 在 WD 上保留原分支、HEAD、dirty/untracked 与嵌套 Git 文件，Git 已登记真实路径并标记 removable-volume lock。挂载 WD 后，使用 `git -C EgoGlove worktree list` 定位历史 checkout。需要迁回时，先核对表中 SHA，再移动已验证的快照并用 `git worktree repair` 修复登记路径与 Git 指针。旧四板仍为 PAUSED_RESEARCH / NOT_RELEASED。
+
+校验覆盖 39 组迁移、145,850 个文件项。切换后按旧路径复验四板冻结清单 67,119 项和云审阅清单 84 项。工作区卷可用空间净增 13.44 GiB，取录制新 episode 前读数。伞仓根目录的 AGENTS、CLAUDE 和检索范围配置列入本地哈希台账。

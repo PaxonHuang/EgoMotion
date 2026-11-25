@@ -2,7 +2,7 @@
 
 外触发板已断开。四段共 80 个真实 NV12 回调通过哈希回放。物理遮挡与左/中/右三位置一致支持 SDK 左半幅对应 K1、右半幅对应 K2。完整标定、真实 episode 与 IMU 时间资格 OPEN。四板继续 PAUSED_RESEARCH / NOT_RELEASED。
 
-[工作区整合提案](WORKSPACE-CONSOLIDATION-20261125.md) 已选择 B。活动执行入口为 `/home/EchoGloveHugeProjects/worktrees/data-first/EgoGlove/HANDOFF.md`。
+[工作区整合提案](WORKSPACE-CONSOLIDATION-20261125.md) 方案 B 已验收。39 组历史资产迁至 WD，新增 13.44 GiB 可用空间。活动执行入口为 `/home/EchoGloveHugeProjects/worktrees/data-first/EgoGlove/HANDOFF.md`。
 ---
 
 # 2026-11-25 AR0234 复录
