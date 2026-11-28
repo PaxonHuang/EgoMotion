@@ -1,5 +1,7 @@
 # 2026-11-28 ADR-004 接力停点
 
+Windows 并线 EDA 证据已纳入活动索引。Ubuntu 独立恢复的 WiReSens 4×4 转接板与阵列 FPC 分别复验 16/16、32/32 铜路。据甲方，转接板已通过嘉立创 DFM 和订单审核，预计 11 月 30 日到货。FPC 铜层、OpenTac 迁移副本和连接器补丁留在实验包。实配与原板 A/B 分别待收板及恢复有效扫描。
+
 下一轮先做 FlexiTac + Camera201 固定载荷，已有联合离线回放与 11 项相关回归通过。WiReSens U9 1→2 脚 3.32 V，保持两颗 4.7 kΩ 和断开的 FFC，等待预计 11 月 30 日上午到货的 nanoDLA 抓 0x2F。装配空载与两板 A/B 仍 BLOCKED。
 
 [EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [证据索引](../../EgoGlove/docs/research/index.md)
