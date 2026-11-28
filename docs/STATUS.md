@@ -1,3 +1,63 @@
+# 2026-11-28 ADR-004 接力停点
+
+下一轮先做 FlexiTac + Camera201 固定载荷，已有联合离线回放与 11 项相关回归通过。WiReSens U9 1→2 脚 3.32 V，保持两颗 4.7 kΩ 和断开的 FFC，等待预计 11 月 30 日上午到货的 nanoDLA 抓 0x2F。装配空载与两板 A/B 仍 BLOCKED。
+
+[EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [证据索引](../../EgoGlove/docs/research/index.md)
+
+---
+
+# 2026-11-28 WiReSens 排障停点与主线
+
+甲方实测 Feather 到 U9 的 SDA/SCL 为 0.81/1.89 Ω，确认 U9 方向并已装两颗 4.7 kΩ。WiReSens 直接 ACK 待测，装配空载与 A/B BLOCKED。先量 U9 实际 1–2 脚供电并抓 J3 的 0x2F，按波形定位。主线先做 FlexiTac 固定载荷单板及 Camera201 复用，已有联合记录清单完整性和相关回归 11/11 PASS。
+
+---
+
+# 2026-11-28 WiReSens 外部上拉复测
+
+FAIL 外加上拉且断开 FFC 后，甲方实测 SCL/SDA 各 3.32 V。原固件冷启动 8 s，25 次 MCP4018 初始化错误，0 触觉包、0 扫描。直接 ACK 未测。BLOCKED WiReSens 装配空载与原板 A/B。下一步补测 Feather 实际焊脚至 U9 引脚的导通并核 U9 料号、方向和焊点，再在 J3 被动抓 0x2F 地址交易。
+
+---
+
+# 2026-11-28 WiReSens I²C 排查与空载复录
+
+甲方确认初代 HUZZAH32、J3 到 U9 的导通和供电。J3 上电 SCL 3.28 V、SDA 3.29 V、3V3 3.32 V，断电各线到 3V3 为 94.83 / 115.2 kΩ，未见低千欧级外部上拉。原固件复录 8 s 仍有 27 次 MCP4018 初始化失败，0 触觉包。直接 ACK 待测。
+
+FlexiTac 8 s 空载回放 PASS，625 个边界确认帧，值均为零。两块板及 25 mm 硬币压头已到位。固定载荷 A/B 等 WiReSens 上拉对照及接回 FFC 后空载出帧。
+
+[EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [证据索引](../../EgoGlove/docs/research/index.md)
+
+---
+
+# 2026-11-28 WiReSens 烧录与空载
+
+PASS 官方 noCalibrate 烧录、4 MiB 完整回读和四段镜像一致性。FAIL WiReSens 空载 8 s，MCP4018 初始化未通过，0 触觉包。BLOCKED 同工况 A/B，先核 Feather 修订、J3 供电/上拉/ACK 并复录 WiReSens，待 FlexiTac 与压头返台架后做分板对照。
+
+[EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [执行矩阵](../../EgoGlove/docs/demo2b-mvp-execution.md#11-28-wiresens) · [证据索引](../../EgoGlove/docs/research/index.md) · [Notion Hub](https://app.notion.com/p/4248c48ddd3581b98f9df548a0b6ae1f)（本轮增量已同步并回读）。
+
+---
+
+# 2026-11-28 WiReSens 烧录前核验
+
+PASS 16×16 Feather 板型核对、GPIO19 ADC 片选对账、Ubuntu 枚举和 4 MiB 原 Flash 备份。BLOCKED 旧 Arduino 镜像替换确认、WiReSens 空载短录、两套原板固定载荷 A/B。4×4 行列和实测外参暂缓。HaMeR 权重书面许可待核。
+
+[EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [执行矩阵](../../EgoGlove/docs/demo2b-mvp-execution.md#11-28-wiresens) · [证据索引](../../EgoGlove/docs/research/index.md) · [Notion Hub](https://app.notion.com/p/4248c48ddd3581b98f9df548a0b6ae1f)（本轮增量已同步并回读）。
+
+---
+
+# 2026-11-26 ADR-004 实录与门禁
+
+FlexiTac V2 原板串流及与 Camera201 的联合采集/离线回放 PASS。调整摆位后双眼复核 5/5 接触/释放，主机接收时钟 T0。WiReSens 短录与同工况 A/B BLOCKED。OpenTac 4×4 参考板与 TPU、EDA Pro 原生测试工程、SO-101 native 软件测试 PASS。实际腕部外参、4×4 现有读出实测、制造放行保持 BLOCKED。两个活动分支 HEAD 与交接一致，目标远端引用未返回（两仓 ls-remote exit 2）。
+
+[执行矩阵](../../EgoGlove/docs/demo2b-mvp-execution.md) · [证据索引](../../EgoGlove/docs/research/index.md) · [Notion Hub](https://app.notion.com/p/4248c48ddd3581b98f9df548a0b6ae1f)（本轮增量已同步并回读）。
+
+---
+
+# 2026-11-26 Demo2B MVP 战略决定生效
+
+旧 11 IMU-Core 四板 REJECTED / NOT_RELEASED。按 [ADR-004](ADR-004-demo2b-mvp.md) 推进 MVP、Demo2B、Demo2C、Demo3 及 UST/UCR/UEI 版本合同。当前执行及证据见 [EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md)。
+
+---
+
 # 2026-11-26 AR0234 桌面外参与取放
 
 已定位旧回放右眼长丢标，完成四组桌面 ChArUco 候选外参与一次操作者确认完成的取放，240/240 帧离线回放，89/240 帧生成候选桌面系腕标轨迹。机器人基座与腕标安装外参 OPEN，新录制离线门禁 154 tick、零条目标，实机执行为零。外触发断开，旧四板继续 PAUSED_RESEARCH / NOT_RELEASED。执行入口为 [EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md)。
@@ -138,10 +198,10 @@ Demo1 = 当前硬件验证里程碑 (EgoGlove/firmware/pro):
 
 | 项 | 位置 | 状态 |
 |---|---|---|
-| research/ 9+1 主题原理文档（信号链/IMU 融合/Hand Token/L1-L3/训练量化/NLP/FK/dex-mocap） | `third-party-deepresearch/research/` | RESEARCH; 依据生产设计 + 当前代码 |
+| research/ 9+1 主题原理文档（信号链/IMU 融合/Hand Token/L1-L3/训练量化/NLP/FK/dex-mocap） | `third-party-deepresearch/archive/20261126/research/` | RESEARCH; 依据生产设计 + 当前代码 |
 | paper/ arxiv 论文笔记 | `third-party-deepresearch/paper/` | RESEARCH |
 | repo/ 第三方开源仓库参考 | `third-party-deepresearch/repo/` | gitignored; 从上游重新获取 |
-| advicebyAI/ 头脑风暴参考 | `third-party-deepresearch/advicebyAI/` | RESEARCH (untracked) |
+| advicebyAI/ 头脑风暴参考 | `third-party-deepresearch/archive/20261126/advicebyAI/` | RESEARCH（归档） |
 
 ---
 
