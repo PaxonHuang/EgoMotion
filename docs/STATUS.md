@@ -1,6 +1,36 @@
+# 2026-11-29 ADR-004 · 下轮本地绘制
+
+下一会话启动 Tactile-Node 原生 EasyEDA Pro V4 原理图候选。S3 优先、G4 同 AFE 对照、固定增益 TIA。首轮交逻辑 pin map、可追溯 BOM 候选与保存重开回读。按实际电气、机械与工艺数据冻结布局。WiReSens 原板 B 侧和 4×4 夹具独立推进。
+
+[新会话入口](../../EgoGlove/docs/hardware/adr004-tactile-node-next-session.md) · [台架](../../EgoGlove/docs/hardware/adr004-tactile-node-bench.md)
+
+---
+
+# 2026-11-29 ADR-004 · 转接候选与离线台架
+
+**排程复核。** 保留手形转接表，混搭暂缓。WiReSens 七条选定路径断电导通由操作者报告，ACK 待测。4×4 FPC 未下单，转接 PCB 与 nanoDLA 预计 11 月 30 日下午到货。可并行推进 Tactile-Node 逻辑 pin map 与 AFE 子页。冻结整板布局等独立夹具、电气与机械接口实测。[台架设计顺序](../../EgoGlove/docs/hardware/adr004-tactile-node-bench.md#原型设计顺序)
+
+已交付 WiReSens 手形 FPC → FlexiTac V2／Nano 逐针表、接线草图和最小测序。Gerber 验证 32 条设计铜路并推导 169 个露铜交叉，实物针序、混搭电气兼容及身体坐标待验。FlexiTac 原 16×32 帧留存，16×16 作为 UCR 派生并保留掩码。原板 B 侧仍待恢复有效扫描。离线复放和 10 项 WiReSens 协议回归可在 nanoDLA 到货前重复运行，实际 0x2F ACK 等首轮被动抓包。
+
+S3/G4 共同接口与预算已记录。同阵列、4×4 实配和 OpenTac 平盖／凸盖对照待硬件。保持 UST/UCR/UEI，旧四板 REJECTED / NOT_RELEASED，SO-101 离线。
+
+[EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [逐针表与测序](../../EgoGlove/docs/hardware/adr004-wiresens-flexitac-bench.md) · [执行矩阵](../../EgoGlove/docs/demo2b-mvp-execution.md#11-29-手形-fpc-与离线台架)
+
+---
+
+# 2026-11-28 ADR-004 · 19.8 g 双源实采
+
+FlexiTac V2 原板与 Camera201 的固定载荷实采及原流回放 PASS。操作者实秤报告 19.8 g，2 枚一元＋2 枚五角。两段独立 epoch 得到双眼五次动态放取和 11.20 s 静载。1,956 张原始像素文件 SHA-256 复验。五次动态松手窗口都有触觉响应。现有阈值在 T0 的加载／释放匹配为 3/5、4/5，物理同步与绝对力待测。错载、散币和过短静载不计入结果。
+
+WiReSens 保持两颗 4.7 kΩ 与断开的 FFC，等待 DLA 直接定位 0x2F。B 侧 A/B 仍 BLOCKED。SO-101 离线，旧四板 REJECTED / NOT_RELEASED。
+
+[EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [执行矩阵](../../EgoGlove/docs/demo2b-mvp-execution.md#11-28-flexitac-固定载荷) · [证据索引](../../EgoGlove/docs/research/index.md#2026-11-28-flexitac-固定载荷)
+
+---
+
 # 2026-11-28 ADR-004 接力停点
 
-Windows 并线 EDA 证据已纳入活动索引。Ubuntu 独立恢复的 WiReSens 4×4 转接板与阵列 FPC 分别复验 16/16、32/32 铜路。据甲方，转接板已通过嘉立创 DFM 和订单审核，预计 11 月 30 日到货。FPC 铜层、OpenTac 迁移副本和连接器补丁留在实验包。实配与原板 A/B 分别待收板及恢复有效扫描。
+Windows 并线 EDA 证据已纳入活动索引。Ubuntu 独立恢复的 WiReSens 4×4 转接板与阵列 FPC 分别复验 16/16、32/32 铜路。据甲方，转接板已通过嘉立创 DFM 和订单审核，预计 11 月 30 日到货。FPC 铜层、OpenTac 迁移副本和连接器补丁留在实验包。实配与原板 A/B 分别待收板及恢复有效扫描。后续样板按[嘉立创打样成本策略](../../EgoGlove/docs/hardware/jlc-prototype-cost.md)核常规工艺、券资格和到手成本。
 
 下一轮先做 FlexiTac + Camera201 固定载荷，已有联合离线回放与 11 项相关回归通过。WiReSens U9 1→2 脚 3.32 V，保持两颗 4.7 kΩ 和断开的 FFC，等待预计 11 月 30 日上午到货的 nanoDLA 抓 0x2F。装配空载与两板 A/B 仍 BLOCKED。
 
