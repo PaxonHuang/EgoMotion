@@ -1,3 +1,13 @@
+# 2026-11-29 23:10 ADR-004 · FPC 核价与 PCB 接力
+
+同版 FPC ECO CAM 在嘉立创下单助手选双面 0.11 mm、黄膜、沉金、底面 0.225 mm PI。甲方报告已核价及工程确认。5 片预估 ¥150，经本单券减免至 ¥0、选中快递包邮，3–4 天。网页通用 PCB DFM 几何筛查已回传，成品尾端公差、PI 后伸、顶丝印处理和现场实配仍 OPEN。
+
+新会话优先做 Tactile-Node 独立 4×4 台架 PCB 候选，复用原生列 AFE 检查点，先连通共用控制、参考与行驱动。S3 优先，G4 共用 AFE 和外置 SPI ADC。旧四板 REJECTED / NOT_RELEASED，SO-101 离线，外触发断开。
+
+[EgoGlove 新会话接力](../../EgoGlove/HANDOFF.md) · [FPC 核价及 DFM](../../EgoGlove/docs/hardware/adr004-4x4-fpc-dfm.md#11-29-深夜嘉立创回传)
+
+---
+
 # 2026-11-29 ADR-004 · AFE 与 FPC ECO
 
 S3 优先、G4 共用外置 SPI ADC 的 4×4 列 AFE 已有独立 EasyEDA Pro V4 原生工程，`04_COL_AFE` 明确保存后重载，54/54 脚对账。原理图候选含固定增益 TIA、列 MUX、缓冲、ADC、四个模拟测点。供电／驱动／复位完整页、真实薄膜量程和布局冻结 OPEN。保留原生全扫描、序号、起止 tick、CRC、有效掩码以及 UST/UCR/UEI 边界。
