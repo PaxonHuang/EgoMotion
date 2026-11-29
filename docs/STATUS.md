@@ -4,6 +4,8 @@
 
 [新会话入口](../../EgoGlove/docs/hardware/adr004-tactile-node-next-session.md) · [台架](../../EgoGlove/docs/hardware/adr004-tactile-node-bench.md)
 
+11-29 DFM 已导出，4×4 FPC 未下单。按当前报告，20 孔的约 0.10 mm 孔环触发 80 条危险；PDF 50 条裸线头警告集中在叉指区，最终 CAM 仍要逐点核销。尾窗已盖住约 0.60 mm 铜指根，背 PI 后伸约 0.25 mm。先做孔环、尾端最小改版，用实际软板工艺复跑并确认成本与实配。 [DFM 审阅](../../EgoGlove/docs/hardware/adr004-4x4-fpc-dfm.md)
+
 ---
 
 # 2026-11-29 ADR-004 · 转接候选与离线台架
