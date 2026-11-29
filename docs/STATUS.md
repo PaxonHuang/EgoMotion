@@ -1,3 +1,13 @@
+# 2026-11-29 ADR-004 · AFE 与 FPC ECO
+
+S3 优先、G4 共用外置 SPI ADC 的 4×4 列 AFE 已有独立 EasyEDA Pro V4 原生工程，`04_COL_AFE` 明确保存后重载，54/54 脚对账。原理图候选含固定增益 TIA、列 MUX、缓冲、ADC、四个模拟测点。供电／驱动／复位完整页、真实薄膜量程和布局冻结 OPEN。保留原生全扫描、序号、起止 tick、CRC、有效掩码以及 UST/UCR/UEI 边界。
+
+独立 4×4 FPC ECO 已保存重开及本地导出 CAM，32/32 铜路、8 NC、原生严格 DRC 零项。CAM 见 20 个 Ø0.30/0.55 mm 换层孔和两个 R0.20 mm 尾角。PI 后缘、实际软板工艺 DFM、首件与费用待核。转接板和 nanoDLA 据甲方预计 11-30 中午到，断电夹具、0x2F 第九拍及原版 B 侧待现场。旧四板 REJECTED / NOT_RELEASED，SO-101 离线，外触发断开。
+
+[EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [pin map 与 AFE](../../EgoGlove/docs/hardware/adr004-tactile-node-candidate.md) · [FPC ECO](../../EgoGlove/docs/hardware/adr004-4x4-fpc-dfm.md)
+
+---
+
 # 2026-11-29 ADR-004 · 下轮本地绘制
 
 下一会话启动 Tactile-Node 原生 EasyEDA Pro V4 原理图候选。S3 优先、G4 同 AFE 对照、固定增益 TIA。首轮交逻辑 pin map、可追溯 BOM 候选与保存重开回读。按实际电气、机械与工艺数据冻结布局。WiReSens 原板 B 侧和 4×4 夹具独立推进。
