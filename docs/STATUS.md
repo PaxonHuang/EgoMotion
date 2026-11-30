@@ -1,3 +1,13 @@
+# 2026-11-30 ADR-004 · 双区 Tactile-Node 研发候选
+
+甲方批准拇食各 3×4、手背八路固定 TIA/后 MUX、前臂共享 MCU。旧 4×4 台架 HOLD，保留原生检查点。独立 EasyEDA Pro V4 候选已保存重开 8 页，563 脚和 90 网对账，原生 DRC 零错误、63 条网名警告。EgoGlove 同时交接离线台架复算和 1:1 试戴纸样。薄膜量程、夹具上电、失电和 ARM、G431 实际引脚、试戴尾长及账号实际核价待现场。布局和制造未放行。
+
+原版 FlexiTac/Camera201/WiReSens 保持独立，最新离线回放的 WiReSens 原流仍 0 扫描，待被动核对 0x2F 第九拍。保留 UST/UCR/UEI 和原始扫描语义，Core 四板 REJECTED / NOT_RELEASED，SO-101 离线，外触发断开。
+
+[EgoGlove 交接](../../EgoGlove/HANDOFF.md) · [证据](../../EgoGlove/docs/research/index.md#2026-11-30-tactile-node-双区候选) · [ADR-004](ADR-004-demo2b-mvp.md)
+
+---
+
 # 2026-11-30 ADR-004 · Tactile-Node 分区提案待独立红队
 
 甲方团队放宽传感片形态约束。自研路线待独立红队重排，旧 4×4 台架大板停在已保存/重开摆位。原版 WiReSens/FlexiTac/Camera201 对照和 ADR-004 阶段边界继续适用。当前建议先用一款被动 3×4 FPC 做同款拇食 24 点、手背独立两组扫描和前臂共享 MCU。首次优先用纸样和已有夹具推翻或支持当前排序。
