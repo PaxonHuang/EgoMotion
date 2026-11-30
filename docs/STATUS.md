@@ -1,3 +1,11 @@
+# 2026-11-30 ADR-004 · 台架实物盘点与并行测序
+
+操作者确认 nanoDLA、DM40B 和探头就绪，4×4 转接板未签收、最快今晚，暂无可上电 AFE。WiReSens 原板独立恢复 0x2F 第九拍诊断，继续官方固件、2×4.7 kΩ、FFC 断开。现有上拉原流本轮复放仍零有效扫描，原版采集及 A/B 继续走 ADR-004。双区主线先备独立夹具、2×2 可通电 AFE 与外置 ADS7042，试戴纸样独立核手背、尾线和腕部净空。夹具断电验收后 S3 做最小用例，再用 G431 复用同一 AFE 和 ADC。实测、连接器配合及制造放行仍 OPEN。双区 PCB1 空白，83.82 × 59.94 mm 旧有源台架 HOLD。Core 四板 REJECTED / NOT_RELEASED，SO-101 离线，外触发断开。
+
+[EgoGlove 交接](../../EgoGlove/HANDOFF.md) · [嘉立创工件与实物索引](../../EgoGlove/docs/research/index.md#adr004-eda-artifacts) · [本轮证据](../../EgoGlove/docs/research/index.md#2026-11-30-仪器到货与台架准备) · [ADR-004](ADR-004-demo2b-mvp.md)
+
+---
+
 # 2026-11-30 ADR-004 · 双区 Tactile-Node 研发候选
 
 甲方批准拇食各 3×4、手背八路固定 TIA/后 MUX、前臂共享 MCU。旧 4×4 台架 HOLD，保留原生检查点。独立 EasyEDA Pro V4 候选已保存重开 8 页，563 脚和 90 网对账，原生 DRC 零错误、63 条网名警告。EgoGlove 同时交接离线台架复算和 1:1 试戴纸样。薄膜量程、夹具上电、失电和 ARM、G431 实际引脚、试戴尾长及账号实际核价待现场。布局和制造未放行。
