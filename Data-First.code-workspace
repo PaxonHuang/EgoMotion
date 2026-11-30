@@ -1,0 +1,22 @@
+{
+  "folders": [
+    {
+      "name": "EgoGlove · 实现",
+      "path": "../EgoGlove"
+    },
+    {
+      "name": "EgoMotion · 治理",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "workbench.editor.labelFormat": "medium",
+    "search.followSymlinks": false,
+    "search.exclude": {
+      "**/data/evidence": true,
+      "**/docs/archive": true,
+      "**/docs/research/archive": true,
+      "**/graphify-out": true
+    }
+  }
+}
