@@ -1,3 +1,21 @@
+# 2026-11-30 ADR-004 · Tactile-Node 分区提案待独立红队
+
+甲方团队放宽传感片形态约束。自研路线待独立红队重排，旧 4×4 台架大板停在已保存/重开摆位。原版 WiReSens/FlexiTac/Camera201 对照和 ADR-004 阶段边界继续适用。当前建议先用一款被动 3×4 FPC 做同款拇食 24 点、手背独立两组扫描和前臂共享 MCU。首次优先用纸样和已有夹具推翻或支持当前排序。
+
+[方案与证据](../../EgoGlove/docs/hardware/adr004-tactile-node-modular-review.md) · [下一会话](../../EgoGlove/docs/hardware/adr004-tactile-node-next-session.md) · [ADR-004](ADR-004-demo2b-mvp.md)
+
+---
+
+# 2026-11-30 ADR-004 · Tactile-Node 4×4 PCB 摆位候选
+
+S3 优先，G4 通过各自的线束复用同一 AFE 和外置 SPI ADC。六页原理图与 PCB1 已原生同步，128 个器件、419 脚/焊盘及 23 NC 对账。双层板摆位保存重开，83.82 × 59.94 mm。原理图原生 DRC 0 fatal/error、50 warnings。严格 PCB DRC 396 条未连焊盘、69 网全待布，等摆位确认。薄膜、夹具、连接器实配、上电/复位/掉电及制造放行 OPEN。保留 UST/UCR/UEI 和原生扫描语义。
+
+WiReSens FPC DFM 和报价继续走独立交接。转接板、nanoDLA 以操作者 11-30 中午预计到货为准。旧四板 REJECTED / NOT_RELEASED，SO-101 离线，外触发断开。
+
+[EgoGlove HANDOFF](../../EgoGlove/HANDOFF.md) · [原生候选与回读](../../EgoGlove/docs/research/index.md#2026-11-30-tactile-node-摆位候选)
+
+---
+
 # 2026-11-29 23:10 ADR-004 · FPC 核价与 PCB 接力
 
 同版 FPC ECO CAM 在嘉立创下单助手选双面 0.11 mm、黄膜、沉金、底面 0.225 mm PI。甲方报告已核价及工程确认。5 片预估 ¥150，经本单券减免至 ¥0、选中快递包邮，3–4 天。网页通用 PCB DFM 几何筛查已回传，成品尾端公差、PI 后伸、顶丝印处理和现场实配仍 OPEN。
