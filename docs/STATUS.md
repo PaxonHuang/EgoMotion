@@ -1,3 +1,14 @@
+# 2026-12-02 ADR-004 · 晚间决策与下一停点
+
+- **A · 数据**。首演冻结现有 60.012 s AR0234＋FlexiTac T0 回放，联合录制/回放 PASS，8 ADC A/B FAIL，VIO BLOCKED。独立复核固定载荷 A 平移与 B 对照，保留 3.19% 边界未确认和 1.503 s 相机最大接收间隔。
+- **B · 台架**。Rev A 203 位号四层板留作桌面参考，制造 HOLD。12 月 3 日签收后核器件、转板和仪器。当前面包板四线、六对空载隔离和原 R2C2 实际端点待验。ADP-1128 裸板 16 路和已报隔离通过，装座待验，仅走旧 16P 支线。AFE-Lite 先参考、停车和 10 kΩ，后 ADS7042 实际转换、空角、强弱同列及同条件单/多 TIA 对照。
+- **C · 原版与 FPC**。新 WiReSens 裸板同版人工焊接获准；核实两板关键料号、同固件/FPC/刺激，旧板原状保留。首抓 BLOCKED，待 nanoDLA 与板就绪后有界取 0x2F 第九拍。30P 直插 FAIL；一款 8P 圆角 3×4 先实印试戴，物理与制造 BLOCKED。
+- **门禁**。异常停车、制造和刷写审批、旧 Core 四板 REJECTED / NOT_RELEASED、SO-101 离线、相机外触发断开及既有 UST/UCR/UEI 语义继续生效。
+
+[晚间回执](../../../../evidence/data-first/adr004-evening-20261202/RECAP.md) · [冻结回放](../../../../evidence/data-first/adr004-global-execution-20261202/A/live-episode-T0.webm) · [交互现场](../../../../packages/handoff/adr004-bench-quick-guide-20261201/index.html) · [详细技术](../../../../packages/handoff/adr004-dz-bench-field-guide-20261201/index.html)
+
+---
+
 # 2026-12-01 ADR-004 · 并行会话收尾与红队待办
 
 双区 AFE Rev A 的保存回读和标称逻辑模型已有证据，独立重导入、物理时序与板级反灌均 OPEN，PCB1 空白。R1 底板交付图纸与逐针表，当前 YD-ESP32-23 样板已记录全区 Flash 空白校验，采集镜像及实际底板针序仍待闭合。短线 2×2 交付刺激、探点、采购与记录表，S3 采集待料；佩戴纸样与 FPC 现场表齐备，打印、试戴与实配 OPEN。PulseView 已找到，nanoDLA 可用性与 WiReSens 0x2F 第九拍仍待实测。
