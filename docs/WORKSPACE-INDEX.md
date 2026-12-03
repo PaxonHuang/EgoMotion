@@ -28,7 +28,13 @@
 
 当前双区触觉的路径示例见 [候选证据与后续接力](../../EgoGlove/docs/research/index.md#2026-11-30-tactile-node-双区候选)。
 
+## 2026-12-03 活动接力与近期归档
+
+- 从 [现行 ADR-004](ADR-004-demo2b-mvp.md#2026-12-03-下一轮实施决定) 和 [分任务 Prompt](../../../../packages/handoff/adr004-dz-bench-field-guide-20261201/NEXT-SESSION-PROMPT.md) 开始。[现场交互](../../../../packages/handoff/adr004-bench-quick-guide-20261201/index.html) · [详细技术手册](../../../../packages/handoff/adr004-dz-bench-field-guide-20261201/index.html) · [Notion 交接镜像](https://app.notion.com/p/4248c48ddd358177819ce15f3a213764)
+- [12-02 主线审阅包](../../../../packages/review/adr004-demo2b-mainline-redteam-20261202/README.md) 是静态快照。[12-03 归档台账](../../../../evidence/archive/adr004-session-20261203/README.md) 定位旧审阅包、旧版 Guide 与临时工作记录。
+- [被动夹具 EasyEDA 制造审查包](../../../../packages/review/passive-matrix-fixture-easyeda-v4-rev1.0-20261203.zip) 为独立验证资产。该原生包已有布局、DRC 与 CAM 对账，外部 DFM 和实物验收待取。现用 2×2 面包板按实测断电验收。
+
 ## 2026-12-01 审阅包与归档
 
-- 当前红队从 [九项待办](ADR-004-REVIEW-BACKLOG-20261201.md) 和 [审阅包 README](../../../../packages/review/adr004-data-first-redteam-20261201/README.md) 进入。[ZIP](../../../../packages/review/adr004-data-first-redteam-20261201.zip) · [SHA-256](../../../../packages/review/adr004-data-first-redteam-20261201.zip.sha256)
+- 历史红队从 [九项待办](ADR-004-REVIEW-BACKLOG-20261201.md) 和 [审阅包 README](../../../../packages/review/adr004-data-first-redteam-20261201/README.md) 进入。[ZIP](../../../../packages/review/adr004-data-first-redteam-20261201.zip) · [SHA-256](../../../../packages/review/adr004-data-first-redteam-20261201.zip.sha256)
 - 11-30 分区方案包、两份作废录制与可重建缓存见 [收尾归档台账](../../../../evidence/archive/adr004-session-20261201/README.md)。原审阅包和旧录制路径保留兼容入口。有效载荷原流继续由原证据索引定位。

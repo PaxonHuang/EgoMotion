@@ -2,7 +2,19 @@
 
 状态：甲方决定已生效（2026-11-24 战略纠偏，2026-11-26 落地）。[共享讨论](https://chatgpt.com/share/6b071bf1-60bc-83e9-ba6f-f6881b5f7dc3)。本 ADR 与下方 SOP 取代 ADR-003 的阶段优先级、旧四板恢复条款和 11-24 交接包 SOP。历史证据按原版本保留。
 
+## 2026-12-03 下一轮实施决定
+
+- **T0**。AR0234 双目／SDK IMU＋原版 FlexiTac V2 另录新批次。12-02 冻结降级回放继续留档，原联合录制与回放 PASS、8 ADC A/B FAIL、同步限制及缺失保留。
+- **VIO**。Kalibr 离线标定，OpenVINS 在 Ubuntu x86_64 回放稀疏特征双目＋相机 IMU 的 MSCKF 局部 VIO。独立验证标定、时基及丢跟踪；现为 BLOCKED。
+- **AFE-Lite**。首版手背单区 3×4 直接进入嘉立创 EDA Pro V4 PCB/PCBA。2×2 面包板只做断电核线和被动负载。旧四层 Rev A 冻结为桌面参考。实物验收、制造放行及下单按既有门禁。
+- **FPC／WiReSens**。圆角 12 × 11 mm 8P 样片采用 FH34SRJ-8S-0.5SH(50)，单面金手指朝下，164 mm 为右食指实座纸样导出的首样候选总尾长。30P 直插退出活动路线。新 WiReSens 裸板由甲方手焊，旧板原状，按相同 BOM、固件、手型 FPC 和刺激重测；0x2F 有界诊断。
+- **交付**。两台 Demo2B EVT 优先交期，五项任务各自开会话。旧 Core 四板 REJECTED / NOT_RELEASED，SO-101 离线，外触发断开。
+
+[活动交接与实测值](../../EgoGlove/HANDOFF.md) · [分任务 Prompt](../../../../packages/handoff/adr004-dz-bench-field-guide-20261201/NEXT-SESSION-PROMPT.md)
+
 ## 2026-12-02 晚间实施决定
+
+以下为当晚决定快照。
 
 - 首演接受 60.012 s AR0234 双眼／SDK IMU＋原版 FlexiTac V2 的降级 T0 真机回放。联合录制与回放 PASS，预登记 8 ADC 的 A/B 仍 FAIL，VIO 独立验证且目前 BLOCKED。保留 3.19% 触觉未确认边界字节、1.503 s 最长相机接收间隔及逐源时间语义。正式 MVP 退出条件沿用下表。
 - 203 位号四层 Rev A 冻结为桌面参考，制造 HOLD。暂停大规模优化，局部 DFM 修复和实际报价经济时再报批小批。现阶段复用 AFE-Lite 单／多 TIA 台架对照，按实测选择拓扑。
