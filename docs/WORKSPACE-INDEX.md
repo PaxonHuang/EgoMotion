@@ -26,11 +26,15 @@
 2. 在 [EgoGlove 证据索引](../../EgoGlove/docs/research/index.md) 加一条可点击入口，指向 session 的 README、manifest 或回执。发生状态变化再更新 `HANDOFF.md` 或 `STATUS.md`，摘要引用同一条证据。
 3. 需要交接审阅时冻结一份具名包。把输入清单及输出包 SHA 一起记录，明确对照的源码或设计修订，兼容链接指回原件。跨机缺卷或未获包时，通过 manifest 识别缺件和恢复位置。
 
-当前双区触觉的路径示例见 [候选证据与后续接力](../../EgoGlove/docs/research/index.md#2026-11-30-tactile-node-双区候选)。
+历史双区触觉的路径示例见 [候选证据与后续接力](../../EgoGlove/docs/research/index.md#2026-11-30-tactile-node-双区候选)。
 
-## 2026-12-03 活动接力与近期归档
+## 当前 PCB 工作入口
 
-- 从 [现行 ADR-004](ADR-004-demo2b-mvp.md#2026-12-03-下一轮实施决定) 和 [分任务 Prompt](../../../../packages/handoff/adr004-dz-bench-field-guide-20261201/NEXT-SESSION-PROMPT.md) 开始。[现场交互](../../../../packages/handoff/adr004-bench-quick-guide-20261201/index.html) · [详细技术手册](../../../../packages/handoff/adr004-dz-bench-field-guide-20261201/index.html) · [Notion 交接镜像](https://app.notion.com/p/4248c48ddd358177819ce15f3a213764)
+[ADR-004 16P 首件](../../EgoGlove/docs/hardware/adr004-16p-first-article.md) · [归档与路径映射](../../../../evidence/archive/adr004-before-16p-20261208/README.md)
+
+## 2026-12-03 接力快照与独立夹具
+
+- 12 月 3 日的执行依据见 [当日 ADR-004](ADR-004-demo2b-mvp.md#2026-12-03-下一轮实施决定) 和 [分任务 Prompt](../../../../packages/handoff/adr004-dz-bench-field-guide-20261201/NEXT-SESSION-PROMPT.md) 开始。[现场交互](../../../../packages/handoff/adr004-bench-quick-guide-20261201/index.html) · [详细技术手册](../../../../packages/handoff/adr004-dz-bench-field-guide-20261201/index.html) · [Notion 交接镜像](https://app.notion.com/p/4248c48ddd358177819ce15f3a213764)
 - [12-02 主线审阅包](../../../../packages/review/adr004-demo2b-mainline-redteam-20261202/README.md) 是静态快照。[12-03 归档台账](../../../../evidence/archive/adr004-session-20261203/README.md) 定位旧审阅包、旧版 Guide 与临时工作记录。
 - [被动夹具 EasyEDA 制造审查包](../../../../packages/review/passive-matrix-fixture-easyeda-v4-rev1.0-20261203.zip) 为独立验证资产。该原生包已有布局、DRC 与 CAM 对账，外部 DFM 和实物验收待取。现用 2×2 面包板按实测断电验收。
 
